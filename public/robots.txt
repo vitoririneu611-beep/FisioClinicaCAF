@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Atualize o domínio abaixo após publicar o site em produção (ex.: Vercel)
+Sitemap: https://fisioclinica-cafelandia.vercel.app/sitemap.xml

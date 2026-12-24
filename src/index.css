@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-navy-950: #071629;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #102A43;
+  --color-navy-700: #1E3A5F;
+  --color-navy-600: #334E68;
+
+  --color-teal-700: #0B6E7A;
+  --color-teal-600: #0E7490;
+  --color-teal-500: #0D9488;
+  --color-teal-400: #14B8A6;
+  --color-teal-300: #2DD4BF;
+
+  --color-ice-50: #F4F7FA;
+  --color-ice-100: #EBF3F7;
+  --color-ice-200: #D8E6EE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #102A43;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth accordion expansion using grid-template-rows */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+  opacity: 0;
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Subtle gallery hover zoom without layout shift */
+.media-frame img {
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.media-frame:hover img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .accordion-content,
+  .media-frame img,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

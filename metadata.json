@@ -1,0 +1,6 @@
+{
+  "name": "Fisioclinica | Fisioterapia em Cafelândia – PR",
+  "description": "Conheça a Fisioclinica em Cafelândia, Paraná. Consulte informações sobre fisioterapia, localização e agendamento de avaliações.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
